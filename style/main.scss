@@ -21,6 +21,26 @@ button {
 	border-radius: 5px;
 }
 
+.menu-buttons-container {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	margin-top: 20px;
+	gap:1px;
+
+	a {
+		width: 100%;
+
+		button {
+			border: none;
+			border-radius: 0;
+			margin: 0;
+			width: 100%;
+			//background-color: transparent;
+		}
+	}
+}
+
 
 .buttons-container {
 	display: flex;
@@ -32,22 +52,54 @@ button {
 
 .task-card {
 	background-color: rgb(44, 48, 101);
-	padding: 20px;
 	border-radius: 5px;
 	margin: 20px auto;
 	width: 80%;
 	text-align: left;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+
+	.task-card-content {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		width: 100%;
+		height: 100%;
+		padding: 20px;
+		background-color: transparent;
+	}
 
 	.checkbox {
 		margin-right: 10px;
 	}
 
-	.label {
+	label {
 		font-size: 28px;
 	}
+
+	.checkbox:checked + label,
+	.checkbox:checked ~ label {
+		text-decoration: line-through;
+		opacity: 0.6;
+	}
+
+}
+#delete-btn {
+	color: #ef4444;
+	background: none;
+	border: none;
+	cursor: pointer;
 }
 
 .task-card:hover {
 	background-color: rgb(64, 68, 141);
 	cursor: pointer;
+}
+
+.input-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
 }
