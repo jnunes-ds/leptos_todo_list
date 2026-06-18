@@ -1,48 +1,43 @@
 use leptos::prelude::*;
+use uuid::Uuid;
+use crate::models::task::Task;
 
 #[component]
 pub fn TaskCard(
-    task: String,
-    tasks: RwSignal<Vec<String>>,
-    selected_tasks: RwSignal<Vec<String>>,
+    task: Task,
+    tasks: RwSignal<Vec<Task>>,
+    selected_tasks: RwSignal<Vec<Uuid>>,
 ) -> impl IntoView {
-    let task_for_click = task.clone();
-    let task_for_delete = task.clone();
-    let task_for_checked = task.clone();
-    let task_for_id = task.clone();
-    let task_for_label = task.clone();
-    let task_for_text = task.clone();
 
-    let on_check_task = move |target: RwSignal<Vec<String>>, value: String| {
-        if target.get().contains(&value) {
-            target.update(|v| v.retain(|x| x != &value));
+    let task_id = task.id();
+    let task_id_str = task_id.to_string();
+    let task_title = task.title.clone();
+    let task_for_delete = task.clone();
+
+    let on_check_task = move |_| {
+        if selected_tasks.with(|t| t.contains(&task_id)) {
+            selected_tasks.update(|v| v.retain(|x| x != &task_id));
         } else {
-            target.update(|v| v.push(value));
+            selected_tasks.update(|v| v.push(task_id));
         }
     };
 
-    let on_delete_task = move |target: RwSignal<Vec<String>>, value: String| {
-        target.update(|v| v.retain(|x| x != &value));
+    let on_delete_task = move |_| {
+        tasks.update(|v| v.retain(|x| x != &task_for_delete));
     };
 
     view! {
         <div class="task-card">
-            <button
-                class="task-card-content"
-                on:click=move |_| on_check_task(selected_tasks, task_for_click.clone())
-            >
+            <button class="task-card-content" on:click=on_check_task>
                 <input
                     type="checkbox"
-                    id=task_for_id
+                    id=task_id_str.clone()
                     class="checkbox"
-                    checked=move || selected_tasks.with(|t| t.contains(&task_for_checked))
+                    checked=move || selected_tasks.with(|t| t.contains(&task_id))
                 />
-                <label for=task_for_label>{task_for_text}</label>
+                <label for=task_id_str>{task_title}</label>
             </button>
-            <button
-                id="delete-btn"
-                on:click=move |_| on_delete_task(tasks, task_for_delete.clone())
-            >
+            <button id="delete-btn" on:click=on_delete_task>
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"

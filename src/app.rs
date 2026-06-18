@@ -4,14 +4,14 @@ use leptos_router::{
     components::{Route, Router, Routes},
     StaticSegment, WildcardSegment,
 };
-
+use crate::models::task::Task;
 use crate::screens::home_page::HomePage;
 use crate::screens::new_task::NewTask;
 use crate::screens::not_found::NotFound;
 
 #[component]
 pub fn app() -> impl IntoView {
-    let global_tasks: RwSignal<Vec<String>> = RwSignal::new(vec![
+    let global_tasks: RwSignal<Vec<Task>> = RwSignal::new(vec![
     ]);
     // Provides context that manages stylesheets, titles, meta tags, etc.
     provide_context(global_tasks);
