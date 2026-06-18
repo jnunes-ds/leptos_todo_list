@@ -20,7 +20,7 @@ pub fn app() -> impl IntoView {
     view! {
         // injects a stylesheet into the document <head>
         // id=leptos means cargo-leptos will hot-reload this stylesheet
-        <Stylesheet id="leptos" href="/pkg/rusty_llama.css" />
+        <Stylesheet id="leptos" href="/pkg/leptos_todo_list.css" />
 
         // sets the document title
         <Title text="Welcome to Leptos" />
@@ -29,7 +29,7 @@ pub fn app() -> impl IntoView {
         <Router>
             <main>
                 <div>
-                    <h1>"Welcome to Rusty Llama"</h1>
+                    <h1>"Welcome to Leptos Todo List"</h1>
                     <div class="menu-buttons-container">
                         <a href="/">
                             <button>"Show tasks"</button>
